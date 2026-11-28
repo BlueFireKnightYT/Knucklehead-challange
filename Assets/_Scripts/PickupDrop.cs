@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 public enum Direction {Left, Right}
 
@@ -10,12 +9,15 @@ public class PickupDrop : MonoBehaviour
     public GameObject cam;
     public Transform lefthandPos;
     public Transform rightHandPos;
-
+    public Transform hatPos;
+    
     bool hasItemLeft = false;
     bool hasItemRight = false;
 
+    [Header("Held items")]
     public GameObject heldItemLeft;
     public GameObject heldItemRight;
+    public GameObject headItem;
 
     [Header("Raycast")]
     RaycastHit hit;
