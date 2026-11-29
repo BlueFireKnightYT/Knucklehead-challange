@@ -10,14 +10,14 @@ public class PickupDrop : MonoBehaviour
     public Transform lefthandPos;
     public Transform rightHandPos;
     public Transform hatPos;
-    
-    bool hasItemLeft = false;
-    bool hasItemRight = false;
 
     [Header("Held items")]
     public GameObject heldItemLeft;
     public GameObject heldItemRight;
     public GameObject headItem;
+        
+    public bool hasItemLeft = false;
+    public bool hasItemRight = false;
 
     [Header("Raycast")]
     RaycastHit hit;
@@ -42,7 +42,7 @@ public class PickupDrop : MonoBehaviour
             {
                 //if true, objects rigidbody becomes static
                 hit.rigidbody.isKinematic = true;
-
+                hit.collider.enabled = false;
                 //childs the gameobject to the player
                 hit.transform.SetParent(cam.transform);
 
@@ -103,8 +103,9 @@ public class PickupDrop : MonoBehaviour
         dropitem.transform.SetParent(null);
         //rigidbody becomes affected by gravity again
         dropitem.GetComponent<Rigidbody>().isKinematic = false;
+        dropitem.GetComponent<Collider>().enabled = true;
         //Object becomes unusable
-        
+
     }
 
     public void GetLeftInput(InputAction.CallbackContext context)
