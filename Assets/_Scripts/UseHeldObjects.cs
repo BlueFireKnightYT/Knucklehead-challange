@@ -6,6 +6,7 @@ public class UseHeldObjects : MonoBehaviour
 {
     //reference interface
     IUsable useInterface;
+    IStopUsable stopInterface;
     //reference pickup script
     PickupDrop pickup;
     Direction hand;
@@ -23,6 +24,12 @@ public class UseHeldObjects : MonoBehaviour
 
         //call useobject
         UseObject(heldLeft);
+
+        if(context.canceled)
+        {
+            //call stopobject
+            StopObject(heldLeft);
+        }
     }
 
     public void Right(InputAction.CallbackContext context)
@@ -33,17 +40,36 @@ public class UseHeldObjects : MonoBehaviour
 
         //call useobject
         UseObject(heldRight);
+
+        if (context.canceled)
+        {
+            //call stopobject
+            StopObject(heldRight);
+        }
     }
 
     void UseObject(GameObject heldObject)
     {
         //check if its not null
-        if(heldObject != null)
+        if (heldObject != null)
         {
             //get interface from object
             useInterface = heldObject.GetComponent<IUsable>();
             //call interface.UseItem
             useInterface.UseItem(hand, pickup);
         }
+    }
+
+    void StopObject(GameObject heldObject)
+    {        
+        //check if its not null
+        if (heldObject != null)
+        {
+            //get interface from object
+            stopInterface = heldObject.GetComponent<IStopUsable>();
+            //call interface.UseItem
+            stopInterface.StopItem(hand, pickup);
+        }
+
     }
 }
