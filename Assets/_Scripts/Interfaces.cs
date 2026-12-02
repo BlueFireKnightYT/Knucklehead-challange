@@ -9,3 +9,8 @@ public interface IStopUsable
 {
     void StopItem(Direction hand, PickupDrop pickupScript);
 }
+
+public interface IInteractable
+{
+    void Interact();
+}

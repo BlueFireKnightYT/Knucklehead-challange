@@ -15,12 +15,12 @@ public class AmmoClip : MonoBehaviour, IUsable
                 gun = pickupScript.heldItemRight;
             }
         }
-        else
+        else 
         {
-            if(pickupScript.heldItemLeft.name == "Gun")
+            if (pickupScript.heldItemLeft.name == "Gun")
             {
                 hasGun = true;
-                gun = pickupScript.heldItemRight;
+                gun = pickupScript.heldItemLeft;
             }
         }
 

@@ -27,16 +27,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Pickup",
-                    "type": "Button",
-                    "id": "c7af0142-0fc0-438e-b53e-d4a58ccc356f",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "UseLeft",
                     "type": "Button",
                     "id": "67420612-7045-4036-9fd3-64eaaf4f950d",
@@ -70,6 +60,26 @@
                     "name": "Pickup/Drop Right",
                     "type": "Button",
                     "id": "d7231021-862d-4554-8842-c5de2e9e912d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "a1df1c1e-9a3d-48d5-ab69-db6fb908b6bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "ChangeGunType",
+                    "type": "Button",
+                    "id": "3ce0036d-34c9-43d2-802c-1035f87441b6",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -135,17 +145,6 @@
                 },
                 {
                     "name": "",
-                    "id": "856474b1-9899-4812-b1ea-10b14b9893bc",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Pickup",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "a508264b-4f6d-4f43-b550-64383887aa87",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
@@ -196,6 +195,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pickup/Drop Right",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "67c59f51-243a-4a47-9994-09147800ef5b",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "83e08966-b0d0-47f8-9180-d7bab5605529",
+                    "path": "<Keyboard>/v",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ChangeGunType",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

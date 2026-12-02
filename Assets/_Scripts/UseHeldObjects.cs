@@ -22,10 +22,13 @@ public class UseHeldObjects : MonoBehaviour
         GameObject heldLeft = pickup.heldItemLeft;
         hand = Direction.Left;
 
-        //call useobject
-        UseObject(heldLeft);
+        if(context.performed)
+        {
+            //call useobject
+            UseObject(heldLeft);
+        }
 
-        if(context.canceled)
+        if (context.canceled)
         {
             //call stopobject
             StopObject(heldLeft);
@@ -34,12 +37,16 @@ public class UseHeldObjects : MonoBehaviour
 
     public void Right(InputAction.CallbackContext context)
     {
-        //Get  right held object from pickup script
         GameObject heldRight = pickup.heldItemRight;
         hand = Direction.Right;
 
-        //call useobject
-        UseObject(heldRight);
+        //Get  right held object from pickup script
+        if (context.performed)
+        {
+            //call useobject
+            UseObject(heldRight);
+        }
+
 
         if (context.canceled)
         {
