@@ -119,9 +119,14 @@ public class GunShoot : MonoBehaviour, IUsable, IStopUsable
     {
         isShooting = true;
         while(isShooting)
-        { 
-            Shoot();
-            yield return new WaitForSeconds(fireRate);
+        {
+            if (ammo > 0)
+            {
+                Shoot();
+                yield return new WaitForSeconds(fireRate);
+            }
+            else break;
+                
         }
         readyToShoot = true;
     }
